@@ -41,6 +41,14 @@ The `concerto-remote-video` element provides embedded video
           var video = document.createElement('video');
           video.id = 'video';
           video.src = this.path;
+            // 🔥 requisiti autoplay moderni
+          video.autoplay = true;
+          video.muted = true;
+          video.loop = true;
+
+          // fondamentale per Safari / TV / WebView
+          video.playsInline = true;
+          video.setAttribute('playsinline', '');
           video.autoplay = true;
           video.style.marginLeft = "auto";
           video.style.marginRight = "auto";
@@ -58,3 +66,4 @@ The `concerto-remote-video` element provides embedded video
 <script>
   ConcertoBehaviors.ContentFactory.registerContent("concerto-remote-video", "ConcertoRemoteVideo");
 </script>
+
